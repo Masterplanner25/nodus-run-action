@@ -9,6 +9,13 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+**This file is incomplete.** Versions 1.0.10 to 1.0.28, and 1.0.2 to 1.0.7, have no
+entry here. Every version is a git tag; most since 1.0.15 also have a
+[GitHub release](https://github.com/Masterplanner25/nodus-run-action/releases) with
+notes. For a tag without a release, `git log` between tags is the record.
+
+---
+
 ## [1.0.9] — 2026-08-30
 
 - Pin the README's `version:` examples to nodus-lang **5.8.0**, flagged by
@@ -66,4 +73,4 @@ Initial release.
 - Self-test CI workflow covering all modes and a version matrix (4.0.4, 4.0.5)
 - Fixture scripts in `tests/`: `hello.nd` (smoke run), `test_basic.nd` (language correctness)
 
-[1.0.0]: https://github.com/Masterplanner25/nodus-run-action/releases/tag/v1.0.0
+[1.0.0]: https://github.com/Masterplanner25/nodus-run-action/tree/v1.0.0
