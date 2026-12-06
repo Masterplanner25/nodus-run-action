@@ -68,7 +68,7 @@ jobs:
 |-------|----------|---------|-------------|
 | `file` | No | `''` | Path to a `.nd` file to run with `nodus run` |
 | `test-path` | No | `''` | File or directory to run with `nodus test` |
-| `fmt-check` | No | `false` | Run `nodus fmt --check` on all `.nd` files in the workspace |
+| `fmt-check` | No | `false` | Run `nodus fmt --check` on all `.nd` files in the workspace, except under `./.git`, `./.venv` and `./node_modules` |
 | `version` | No | latest | `nodus-lang` version to install (e.g. `4.0.5`) |
 | `args` | No | `''` | Extra arguments appended to `nodus run` (ignored for test/fmt modes) |
 
@@ -96,7 +96,9 @@ Pin to a specific action release for reproducible builds:
 
 ## Requirements
 
-- A Python environment with `pip` available (all GitHub-hosted runners qualify).
+- `bash`, and a `pip` on `PATH`. The action runs `pip install nodus-lang` into whatever
+  Python that `pip` belongs to; run `actions/setup-python` first to choose one. The
+  action's own CI runs on `ubuntu-latest` with the runner's preinstalled Python.
 - `nodus-lang` is installed fresh each run; no pre-installation needed.
 
 ## License

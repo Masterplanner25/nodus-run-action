@@ -31,10 +31,11 @@ gh run list -R Masterplanner25/nodus-run-action -L 5
 gh run view <run-id> -R Masterplanner25/nodus-run-action --json jobs
 ```
 
-**CI on `main` is red.** The two jobs that run `fmt-check` against the latest nodus-lang
-fail with `File not formatted: ./tests/basic_test.nd`: the formatter now puts a
-single-statement `fn() { ... }` body on one line, and the fixture was written in the old
-style. Every push since the nodus-lang 5.17.0 pin has failed this way. The other jobs pass.
+**CI on `main` is green again** since #2 (2026-12-05) reformatted `tests/basic_test.nd`.
+From the nodus-lang 5.17.0 pin until then, the two jobs that run `fmt-check` against the
+latest nodus-lang failed with `File not formatted: ./tests/basic_test.nd`, because the
+formatter started putting a single-statement `fn() { ... }` body on one line. A
+formatter change in a nodus-lang release can turn those two jobs red the same way.
 
 To check the fixtures locally against the language repo's working tree:
 
@@ -82,9 +83,9 @@ No token is involved. **Never write a token into any file in any repo.**
   `Co-Authored-By: Claude <model you are running> <noreply@anthropic.com>` trailer.
 - A commit or PR body with `fix`/`close`/`resolve` before `#N` closes issue N on merge,
   even after "not". Issue numbers here are usually nodus-lang's; write `nodus-lang#N`.
-- `CHANGELOG.md` entries go in `[Unreleased]` in the same PR as the change. **It has
-  fallen behind**: its last entry is 1.0.9, while tags and GitHub releases run to the
-  latest `v1.0.N`; the GitHub release notes are where those versions are described.
+- `CHANGELOG.md` entries go in `[Unreleased]` in the same PR as the change. Its last
+  entry is 1.0.9, while tags and GitHub releases run to the latest `v1.0.N`; a note at
+  its top points readers to the GitHub releases for the versions without an entry.
 - `Session Handoff Summary.md` at the root is gitignored: local notes on where work
   stopped, replaced each session, never committed.
 - Write files containing backslashes with the editor tools, not shell heredocs.
