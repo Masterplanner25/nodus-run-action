@@ -23,8 +23,11 @@ file in the workspace). Users reference it as `Masterplanner25/nodus-run-action@
 
 **CI is the test suite**: `.github/workflows/ci.yml` runs the action against itself
 (`uses: ./`) on push and PR to `main`, using the fixtures in `tests/` (`hello.nd`,
-`basic_test.nd`): run with latest, run pinned (4.0.5), `nodus test`, `fmt-check`,
-run + fmt-check together, and a 4.0.4 / 4.0.5 matrix. Judge a run per job:
+`basic_test.nd`). It is **one job, `test`**, which branch protection requires, with one
+step per case: run with latest, `nodus test`, `fmt-check`, run + fmt-check together,
+then run pinned to 4.0.5 and to 4.0.4 (last, since each install replaces the one before).
+Add a case as a step, not a job: a new job is a new check name that protection does not
+require. Judge a run by its steps:
 
 ```powershell
 gh run list -R Masterplanner25/nodus-run-action -L 5
@@ -78,8 +81,9 @@ No token is involved. **Never write a token into any file in any repo.**
 
 ## Repo mechanics
 
-- **Default branch is `main`.** It is not protected, but changes still go through a PR;
-  the user merges. Commit with the
+- **Default branch is `main`, and it is protected**: changes go through a PR, the `test`
+  check must pass on a branch up to date with `main`, admins included, and the user
+  merges. Merged branches are deleted automatically. Commit with the
   `Co-Authored-By: Claude <model you are running> <noreply@anthropic.com>` trailer.
 - A commit or PR body with `fix`/`close`/`resolve` before `#N` closes issue N on merge,
   even after "not". Issue numbers here are usually nodus-lang's; write `nodus-lang#N`.

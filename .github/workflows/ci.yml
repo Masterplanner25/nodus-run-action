@@ -6,63 +6,47 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
-  test-run-file:
-    name: nodus run (latest)
+  # One job, so branch protection requires one check, named `test`. Each step runs
+  # the action from this checkout (`uses: ./`) the way a user's workflow would. The
+  # latest nodus-lang runs first; the pinned versions install over it afterwards.
+  test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: ./
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5  # actions/checkout v4.3.1
+
+      - name: nodus run (latest)
+        uses: ./
         with:
           file: tests/hello.nd
 
-  test-run-pinned:
-    name: nodus run (pinned version)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./
+      - name: nodus test
+        uses: ./
+        with:
+          test-path: tests/
+
+      - name: nodus fmt --check
+        uses: ./
+        with:
+          fmt-check: 'true'
+
+      - name: run + fmt-check together
+        uses: ./
+        with:
+          file: tests/hello.nd
+          fmt-check: 'true'
+
+      - name: nodus run (pinned 4.0.5)
+        uses: ./
         with:
           file: tests/hello.nd
           version: '4.0.5'
 
-  test-nodus-test:
-    name: nodus test
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./
-        with:
-          test-path: tests/
-
-  test-fmt-check:
-    name: nodus fmt --check
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./
-        with:
-          fmt-check: 'true'
-
-  test-combined:
-    name: run + fmt-check together
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./
+      - name: nodus run (pinned 4.0.4)
+        uses: ./
         with:
           file: tests/hello.nd
-          fmt-check: 'true'
-
-  test-matrix:
-    name: nodus-lang ${{ matrix.version }}
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        version: ['4.0.4', '4.0.5']
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./
-        with:
-          file: tests/hello.nd
-          version: ${{ matrix.version }}
+          version: '4.0.4'
