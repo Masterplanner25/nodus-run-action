@@ -66,6 +66,24 @@ jobs:
           file: tests/hello.nd
           fmt-check: 'true'
 
+      # fmt-check reads every path whole (#5). The fixture `tests/with space/it's.nd`
+      # is formatted, so the steps above pass only if its path survives; this one must
+      # fail, so a pass cannot come from checking nothing.
+      - name: put an unformatted file in a path with a space
+        run: |
+          mkdir -p "scratch dir"
+          printf 'let   x =1\nprint(x)\n' > "scratch dir/bad one.nd"
+      - name: fmt-check on the unformatted file
+        id: fmt-unformatted
+        continue-on-error: true
+        uses: ./
+        with:
+          fmt-check: 'true'
+      - name: fmt-check failed on it
+        run: |
+          test "${{ steps.fmt-unformatted.outcome }}" = failure
+          rm -rf "scratch dir"
+
       # The README's `args` example, verbatim.
       - name: nodus run with args
         uses: ./

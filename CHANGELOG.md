@@ -18,6 +18,14 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   from the issue and fails if it executes, and a check fails if any input is used outside
   an `env:` value.
 
+### Fixed
+
+- **#5: `fmt-check` handles `.nd` paths with spaces and quotes.** It passed `find`'s
+  output through plain `xargs`, which split `my scripts/a.nd` into two arguments and
+  aborted on a `'` in a name, so a correctly formatted repository failed the check. Paths
+  are now NUL-separated end to end (`find -print0 | xargs -0`). CI checks a fixture at
+  `tests/with space/it's.nd`, and an unformatted file in a spaced path must fail.
+
 ### Added
 
 - **`SECURITY.md` and `CONTRIBUTING.md`.** The supported versions, what a run executes
