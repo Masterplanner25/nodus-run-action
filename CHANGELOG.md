@@ -7,6 +7,13 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+---
+
+## [1.0.31] — 2026-12-07
+
+A security fix (#4) and a bug fix (#5). Anyone pinning `@v1` gets both once `v1`
+moves to this release; a pin to an older `v1.0.N` keeps the injectable step.
+
 ### Security
 
 - **#4: an input value can no longer run as shell code.** The "Validate inputs" step put
@@ -36,7 +43,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
-**This file is incomplete.** Versions 1.0.10 to 1.0.28, and 1.0.2 to 1.0.7, have no
+**This file is incomplete.** Versions 1.0.10 to 1.0.30, and 1.0.2 to 1.0.7, have no
 entry here. Every version is a git tag; most since 1.0.15 also have a
 [GitHub release](https://github.com/Masterplanner25/nodus-run-action/releases) with
 notes. For a tag without a release, `git log` between tags is the record.
