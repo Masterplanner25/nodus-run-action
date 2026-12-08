@@ -7,6 +7,14 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- **`SECURITY.md` and `CONTRIBUTING.md`.** The supported versions, what a run executes
+  and what to pin, how to report a vulnerability, how the action is tested, and how
+  changes land.
+- **CI runs the README's `args` example**, so the documented way of passing options to
+  `nodus run` is tested.
+
 ---
 
 **This file is incomplete.** Versions 1.0.10 to 1.0.28, and 1.0.2 to 1.0.7, have no
