@@ -101,6 +101,12 @@ Pin to a specific action release for reproducible builds:
   action's own CI runs on `ubuntu-latest` with the runner's preinstalled Python.
 - `nodus-lang` is installed fresh each run; no pre-installation needed.
 
+## Contributing and security
+
+[CONTRIBUTING.md](CONTRIBUTING.md) says how the action is tested and how changes land.
+Report vulnerabilities privately; see [SECURITY.md](SECURITY.md), which also covers what
+a run executes and what to pin.
+
 ## License
 
 MIT

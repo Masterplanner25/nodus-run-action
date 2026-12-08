@@ -25,7 +25,7 @@ file in the workspace). Users reference it as `Masterplanner25/nodus-run-action@
 (`uses: ./`) on push and PR to `main`, using the fixtures in `tests/` (`hello.nd`,
 `basic_test.nd`). It is **one job, `test`**, which branch protection requires, with one
 step per case: run with latest, `nodus test`, `fmt-check`, run + fmt-check together,
-then run pinned to 4.0.5 and to 4.0.4 (last, since each install replaces the one before).
+run with the README's `args` example, then run pinned to 4.0.5 and to 4.0.4 (last, since each install replaces the one before).
 Add a case as a step, not a job: a new job is a new check name that protection does not
 require. Judge a run by its steps:
 

@@ -39,6 +39,13 @@ jobs:
           file: tests/hello.nd
           fmt-check: 'true'
 
+      # The README's `args` example, verbatim.
+      - name: nodus run with args
+        uses: ./
+        with:
+          file: tests/hello.nd
+          args: '--allow-paths /tmp'
+
       - name: nodus run (pinned 4.0.5)
         uses: ./
         with:
