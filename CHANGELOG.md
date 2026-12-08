@@ -7,6 +7,17 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Security
+
+- **#4: an input value can no longer run as shell code.** The "Validate inputs" step put
+  `file`, `test-path` and `fmt-check` into its bash script as text, so a value containing
+  `$(...)` or a quote was parsed as shell: a workflow passing attacker-influenced text
+  (a branch name, a PR title, a changed-file path) into `file` or `test-path` ran it on
+  the runner, with the job's token and secrets in reach. Present since v1.0.0. The step
+  now reads them through `env:`, as every other step already did. CI runs the payload
+  from the issue and fails if it executes, and a check fails if any input is used outside
+  an `env:` value.
+
 ### Added
 
 - **`SECURITY.md` and `CONTRIBUTING.md`.** The supported versions, what a run executes
