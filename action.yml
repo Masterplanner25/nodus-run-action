@@ -77,14 +77,18 @@ runs:
     - name: nodus fmt --check
       if: inputs.fmt-check == 'true'
       shell: bash
+      # Paths are NUL-separated end to end (#5): plain xargs splits on spaces and
+      # treats quotes as its own syntax, so `my scripts/a.nd` became two arguments.
       run: |
-        FILES=$(find . -name "*.nd" \
-          -not -path "./.git/*" \
-          -not -path "./.venv/*" \
-          -not -path "./node_modules/*" \
-          2>/dev/null)
-        if [ -z "$FILES" ]; then
+        find_nd() {
+          find . -name "*.nd" \
+            -not -path "./.git/*" \
+            -not -path "./.venv/*" \
+            -not -path "./node_modules/*" \
+            "$@" 2>/dev/null
+        }
+        if [ -z "$(find_nd -print -quit)" ]; then
           echo "No .nd files found — skipping fmt check."
           exit 0
         fi
-        echo "$FILES" | xargs nodus fmt --check
+        find_nd -print0 | xargs -0 nodus fmt --check
