@@ -68,7 +68,9 @@ the Inputs table's `e.g. 4.0.5` is an example, not a pin) and in `ci.yml` (4.0.4
 
 The usual release is a README pin bump after a nodus-lang release:
 
-1. Update both README `version:` examples. Add a `CHANGELOG.md` entry.
+1. Update both README `version:` examples. Add a `CHANGELOG.md` entry. For a release of
+   changes already in `[Unreleased]` (as 1.0.31 was), the PR cuts `[Unreleased]` into a
+   dated `[X.Y.Z]` section instead: `main` is protected, so the cut is a PR too.
 2. PR to `main`, merge.
 3. Tag `vX.Y.Z` at the merge commit and push it, then **move `v1` to the same commit**
    and push it (`git tag -f v1 <sha>`, `git push -f origin v1`: moving a tag needs
@@ -93,9 +95,9 @@ No token is involved. **Never write a token into any file in any repo.**
   `Co-Authored-By: Claude <model you are running> <noreply@anthropic.com>` trailer.
 - A commit or PR body with `fix`/`close`/`resolve` before `#N` closes issue N on merge,
   even after "not". Issue numbers here are usually nodus-lang's; write `nodus-lang#N`.
-- `CHANGELOG.md` entries go in `[Unreleased]` in the same PR as the change. Its last
-  entry is 1.0.9, while tags and GitHub releases run to the latest `v1.0.N`; a note at
-  its top points readers to the GitHub releases for the versions without an entry.
+- `CHANGELOG.md` entries go in `[Unreleased]` in the same PR as the change. Every
+  release from 1.0.31 has an entry; 1.0.10 to 1.0.30 (and 1.0.2 to 1.0.7) have none, and
+  a note below 1.0.31 points readers to the GitHub releases for those.
 - `Session Handoff Summary.md` at the root is gitignored: local notes on where work
   stopped, replaced each session, never committed.
 - Write files containing backslashes with the editor tools, not shell heredocs.
