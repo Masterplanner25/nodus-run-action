@@ -18,14 +18,9 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5  # actions/checkout v4.3.1
 
-      # Inputs reach bash only through `env:` (#4). The runner substitutes
-      # `${{ inputs.* }}` into a `run:` script as text, so anywhere else it is shell code.
+      # Inputs reach bash only through `env:` (#4); the script says why.
       - name: action.yml uses inputs only as env values
-        run: |
-          if grep -n '\${{ *inputs\.' action.yml | grep -vE '^[0-9]+: +[A-Z_]+: \$\{\{ inputs\.[a-z-]+ \}\}$'; then
-            echo "::error file=action.yml::\${{ inputs.* }} outside an env: value (above)"
-            exit 1
-          fi
+        run: bash tests/check-action-inputs.sh
 
       # The payload from #4: if any step parses `file` as shell, it creates the marker.
       # The run itself fails (there is no such file), which is expected here.
