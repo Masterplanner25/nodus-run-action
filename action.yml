@@ -43,12 +43,18 @@ runs:
         fi
         nodus --version
 
+    # Every input reaches bash through env, never as ${{ }} text in a script (#4):
+    # the runner substitutes that text before bash parses it, so it would run as code.
     - name: Validate inputs
       shell: bash
+      env:
+        NODUS_FILE: ${{ inputs.file }}
+        NODUS_TEST_PATH: ${{ inputs.test-path }}
+        NODUS_FMT_CHECK: ${{ inputs.fmt-check }}
       run: |
-        if [ -z "${{ inputs.file }}" ] && \
-           [ -z "${{ inputs.test-path }}" ] && \
-           [ "${{ inputs.fmt-check }}" != "true" ]; then
+        if [ -z "$NODUS_FILE" ] && \
+           [ -z "$NODUS_TEST_PATH" ] && \
+           [ "$NODUS_FMT_CHECK" != "true" ]; then
           echo "::error title=nodus-run-action::At least one of 'file', 'test-path', or 'fmt-check: true' must be set."
           exit 1
         fi

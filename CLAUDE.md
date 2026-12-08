@@ -24,7 +24,11 @@ file in the workspace). Users reference it as `Masterplanner25/nodus-run-action@
 **CI is the test suite**: `.github/workflows/ci.yml` runs the action against itself
 (`uses: ./`) on push and PR to `main`, using the fixtures in `tests/` (`hello.nd`,
 `basic_test.nd`). It is **one job, `test`**, which branch protection requires, with one
-step per case: run with latest, `nodus test`, `fmt-check`, run + fmt-check together,
+step per case. First the #4 guards: `tests/check-action-inputs.sh` fails if
+`action.yml` uses an input anywhere but as an `env:` value, the issue's `$(touch ...)`
+payload is passed as `file` and must not run, and the action with no mode set must fail.
+(The workflow file cannot contain the `${{ inputs.` text the check greps for: GitHub
+evaluates it and rejects the whole file, so the check lives in a script.) Then: run with latest, `nodus test`, `fmt-check`, run + fmt-check together,
 run with the README's `args` example, then run pinned to 4.0.5 and to 4.0.4 (last, since each install replaces the one before).
 Add a case as a step, not a job: a new job is a new check name that protection does not
 require. Judge a run by its steps:
