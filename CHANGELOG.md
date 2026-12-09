@@ -9,6 +9,18 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [1.0.32] — 2026-12-08
+
+The README's examples pin nodus-lang 6.5.0 (was 6.4.0). The action itself is unchanged.
+
+### Changed
+
+- **README examples pin `version: '6.5.0'`.** 6.5.0 fixes `nodus dap` (debugging a
+  program with imports, and running to the first breakpoint); nothing the action runs
+  changed. The pin is the version new users copy.
+
+---
+
 ## [1.0.31] — 2026-12-07
 
 A security fix (#4) and a bug fix (#5). Anyone pinning `@v1` gets both once `v1`
