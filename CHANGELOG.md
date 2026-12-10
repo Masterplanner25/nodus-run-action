@@ -9,6 +9,18 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [1.0.33] — 2026-12-09
+
+The README's examples pin nodus-lang 6.6.0 (was 6.5.0). The action itself is unchanged.
+
+### Changed
+
+- **README examples pin `version: '6.6.0'`.** 6.6.0 fixes workflows that dropped steps
+  and reported success, so a `.nd` file that passed under an older pin may now fail, and
+  rightly. The pin is the version new users copy.
+
+---
+
 ## [1.0.32] — 2026-12-08
 
 The README's examples pin nodus-lang 6.5.0 (was 6.4.0). The action itself is unchanged.
