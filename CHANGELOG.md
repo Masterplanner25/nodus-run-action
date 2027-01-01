@@ -9,6 +9,18 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [1.0.35] — 2027-01-01
+
+The README's examples pin nodus-lang 6.7.1 (was 6.7.0). The action itself is unchanged.
+
+### Changed
+
+- **README examples pin `version: '6.7.1'`.** 6.7.1 fixes programs that failed when several
+  were started at once in a project with no bytecode cache yet, which a fresh CI checkout
+  is. The pin is the version new users copy.
+
+---
+
 ## [1.0.34] — 2026-12-10
 
 The README's examples pin nodus-lang 6.7.0 (was 6.6.1). The action itself is unchanged.
